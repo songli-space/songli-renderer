@@ -1,0 +1,120 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Lexend:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1920px;overflow:hidden;font-family:Lexend,sans-serif;color:#fff;position:relative;background:#1E1B52}
+#bg{position:absolute;inset:-60px}
+#stage{position:absolute;inset:0}
+.parts span{position:absolute;font-size:90px;filter:drop-shadow(0 8px 16px rgba(0,0,0,.35))}
+#top{position:absolute;top:250px;left:0;right:0;text-align:center}
+#top .h1{font-family:Anton;font-size:150px;line-height:1;text-transform:uppercase;text-shadow:0 8px 40px rgba(0,0,0,.45)}
+#top .h2{font-size:56px;font-weight:700;margin-top:22px}
+#bar{position:absolute;top:230px;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:18px}
+#bar .t{font-family:Anton;font-size:64px;letter-spacing:1px;text-shadow:0 4px 20px rgba(0,0,0,.4)}
+.dots{display:flex;gap:14px}.dots i{width:90px;height:14px;border-radius:8px;background:rgba(255,255,255,.25)}.dots i.on{background:#fff}
+#card{position:absolute;top:470px;left:0;right:0;text-align:center}
+#card .g{font-family:Anton;font-size:190px;line-height:1;text-transform:uppercase;text-shadow:0 10px 50px rgba(0,0,0,.5)}
+#card .n{font-family:Anton;font-size:80px;opacity:.85;margin-right:12px;vertical-align:top}
+#card .j{display:inline-block;margin-top:22px;font-size:50px;font-weight:700;background:rgba(0,0,0,.35);padding:16px 34px;border-radius:999px}
+#kar{position:absolute;top:900px;left:50px;right:170px;text-align:center;min-height:300px}
+.w{display:inline-block;font-size:72px;font-weight:800;margin:0 18px;color:rgba(255,255,255,.5);transition:none}
+.w.on{color:#fff;text-shadow:0 0 30px rgba(255,255,255,.6)}
+.w.name{font-family:Anton;font-weight:400;font-size:190px;line-height:1.05;color:rgba(255,255,255,.35)}
+.w.name.on{color:#FFD23F;text-shadow:0 0 40px rgba(255,210,63,.9),0 8px 0 rgba(0,0,0,.25)}
+#rate{position:absolute;left:600px;top:1250px;padding:22px 40px;border-radius:30px;background:#fff;color:#1E1B52;font-family:Anton;font-size:96px;box-shadow:0 16px 50px rgba(0,0,0,.45)}
+#rate small{font-size:44px;opacity:.7}
+.eq{position:absolute;left:80px;right:200px;top:1370px;height:90px;display:flex;gap:10px;align-items:flex-end}.eq i{flex:1;border-radius:8px;background:rgba(255,255,255,.55)}
+#brand{position:absolute;left:0;right:0;top:1478px;display:flex;justify-content:center;z-index:5}
+#brand .p{display:flex;align-items:center;gap:22px;padding:16px 34px 16px 28px;border-radius:999px;background:rgba(0,0,0,.42);border:2px solid rgba(255,255,255,.22);box-shadow:0 10px 30px rgba(0,0,0,.3)}
+#brand img{height:52px}#brand .u{font-size:40px;font-weight:800;letter-spacing:.5px}#brand .u b{color:#FFD23F}
+#corner{position:absolute;top:150px;left:60px;display:flex;align-items:center;gap:12px;font-size:30px;font-weight:700;opacity:.9;z-index:5}#corner img{height:58px}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+#end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(farthest-corner at 50% 45%,#423CB8,#1E1B52);opacity:0}
+#end .c{font-family:Anton;font-size:150px;line-height:1.02;text-transform:uppercase}
+#end .c2{font-size:56px;font-weight:700;margin-top:24px}
+#end .u{font-size:62px;margin-top:80px;padding:30px 70px;border-radius:999px;background:linear-gradient(90deg,#FF5A4E,#FF6FB5 60%,#E07BFF);font-weight:800;box-shadow:0 18px 50px rgba(255,90,140,.5)}
+#end .s{font-size:42px;opacity:.85;margin-top:30px}
+</style></head><body>
+<div id="bg"></div>
+<div id="stage">
+ <div class="parts" id="parts"></div>
+ <div id="card"></div>
+ <div id="kar"></div>
+ <div class="eq" id="eq"></div>
+ <div id="rate"></div>
+ <div id="bar"><div class="t" id="bart"></div><div class="dots" id="dots"></div></div>
+ <div id="top"><div class="h1" id="h1"></div><div class="h2" id="h2"></div></div>
+</div>
+<div id="brand"><div class="p"><img src="genres-logo.svg"><span class="u">songli.space · <b>any name</b> 🎂</span></div></div>
+<div id="corner"><img src="genres-logo.svg"></div>
+<div id="flash"></div>
+<div id="end"><div class="c">Comment<br>a name 👇</div><div class="c2">we'll sing it next 🎤</div><img src="genres-logo.svg" style="width:560px;margin-top:90px"><div class="u">songli.space</div><div class="s">any name · any genre · ready in a minute</div></div>
+<script>document.write('<script src="'+(new URLSearchParams(location.search).get("d")||"data.js")+'"><\/script>')</script>
+<script>
+const THEMES={
+ "Pop":{e:"🎤",joke:"{N}'s mom approves ✅",bg:["#FF6FB5","#FF5A4E"],em:["🎉","🎈","✨","🎂"]},
+ "Jazz":{e:"🎷",joke:"{N} at a fancy wine bar 🍷",bg:["#1B2A4A","#0B1020"],em:["🎷","🍷","✨","🎹"]},
+ "R&B":{e:"🌹",joke:"{N} in their feelings 🥀",bg:["#7B2FF7","#2A0B4F"],em:["🌹","💜","🕯️","🥀"]},
+ "Rock":{e:"🎸",joke:"{U} AT 3AM 🔥",bg:["#FF3B1F","#1A0000"],em:["🔥","🤘","⚡","🎸"],shake:1},
+ "Country":{e:"🤠",joke:"{N} just bought a horse 🐴",bg:["#D9822B","#4A2408"],em:["🤠","🐴","🌵","🎻"]},
+ "Hip-Hop":{e:"🎧",joke:"{N} thinks they're famous now 😎",bg:["#111111","#3A3A3A"],em:["🎧","💸","😎","🔥"],shake:1},
+ "Indie":{e:"🌿",joke:"{N} owns a vinyl player 📀",bg:["#5A8F7B","#1F3B33"],em:["🌿","📀","☕","✨"]},
+ "Reggaeton":{e:"💃",joke:"{N} on vacation mode 🌴",bg:["#FF8A00","#8A1C7C"],em:["💃","🌴","🍹","🔥"],shake:1},
+ "EDM":{e:"🪩",joke:"{U} AT THE FESTIVAL 🪩",bg:["#00C2FF","#2B0A6B"],em:["🪩","⚡","💥","🎧"],shake:1},
+ "K-Pop":{e:"💖",joke:"{N}'s debut era 💫",bg:["#FF7AD9","#5B2BBF"],em:["💖","💫","⭐","🎀"]},
+ "Classical":{e:"🎻",joke:"{N} but make it royal 👑",bg:["#8C6D3F","#22180B"],em:["🎻","👑","🕯️","✨"]},
+ "Afrobeat":{e:"🥁",joke:"{N} can't stop dancing 🕺",bg:["#1FA95B","#0B3B21"],em:["🥁","🕺","🌍","🔥"]}
+};
+const RATES=["8","9","10","11","∞"];
+const N=NAME, U=NAME.toUpperCase(), K=SEG.length;
+const TH=SEG.map((s,i)=>{const b=THEMES[s.g]||THEMES.Pop;return {...b,g:s.g,joke:b.joke.replace("{N}",N).replace("{U}",U),rate:RATES[Math.max(0,RATES.length-K+i)]}});
+const NFS=Math.round(Math.min(190,1150/Math.max(4,NAME.length)));document.head.insertAdjacentHTML('beforeend',`<style>.w.name{font-size:${NFS}px}</style>`);
+const NRE=new RegExp(NAME.replace(/[^a-z]/gi,""),"i");
+document.getElementById('h1').innerHTML=`They sang<br><span style="color:#FFD23F">"${U}"</span><br>in ${K} genres`;
+document.getElementById('h2').textContent=`wait for #${K} 💀`;
+document.getElementById('bart').textContent=`"${U}" IN ${K} GENRES 🎂`;
+for(let i=0;i<K;i++)document.getElementById('dots').appendChild(document.createElement('i'));
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), ease=x=>1-Math.pow(1-clamp(x),3);
+const back=x=>{x=clamp(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+for(let i=0;i<26;i++)$('eq').appendChild(document.createElement('i'));
+const P=[];for(let i=0;i<14;i++){const s=document.createElement('span');$('parts').appendChild(s);P.push({el:s,x:(i*137)%1000+20,sp:120+(i*53)%160,ph:(i*0.37)%1,r:(i*47)%60-30})}
+const TOT=SEG[K-1].t0+SEG[K-1].d, END=TOT-2.6;
+window.render=function(t){
+  const si=Math.max(0,SEG.findIndex((s,i)=>t>=s.t0&&(i==SEG.length-1||t<SEG[i+1].t0)));
+  const S=SEG[si], th=TH[si], lt=t-S.t0;
+  // background
+  const pulse=0.5+0.5*Math.sin(t*Math.PI*2*1.0);
+  $('bg').style.background=`radial-gradient(farthest-corner at 50% ${45+5*pulse}%,${th.bg[0]},${th.bg[1]})`;
+  let sx=0,sy=0; if(th.shake&&si==K-1&&t<END){const k=0.6+0.4*Math.abs(Math.sin(t*9));sx=Math.sin(t*61)*10*k;sy=Math.cos(t*47)*10*k}
+  $('stage').style.transform=`translate(${sx}px,${sy}px)`;
+  // particles
+  P.forEach((p,i)=>{const y=2000-((t*p.sp+p.ph*2000)%2200);p.el.textContent=th.em[i%4];p.el.style.left=p.x+'px';p.el.style.top=y+'px';p.el.style.opacity=0.55;p.el.style.transform=`rotate(${p.r+Math.sin(t*2+i)*15}deg)`});
+  // hook vs bar
+  const hk=t<2.1; $('top').style.display=hk?'':'none';
+  if(hk){const k=back(t/0.35);$('top').style.transform=`scale(${0.6+0.4*k})`;$('top').style.opacity=clamp(t/0.15);$('top').querySelector('.h2').style.opacity=t>0.9?1:0}
+  $('bar').style.display=hk?'none':'';$('bar').style.opacity=ease((t-2.1)/0.25);
+  [...$('dots').children].forEach((d,i)=>d.classList.toggle('on',i<=si));
+  // genre card
+  $('card').style.display=hk?'none':'';
+  const ct=si==0?t-2.1:lt; const ck=back(ct/0.3);
+  $('card').innerHTML=`<div class="g"><span class="n">#${si+1}</span>${th.g} ${th.e}</div><div class="j">${th.joke}</div>`;
+  $('card').style.transform=`scale(${1+(1-ck)*1.2})`;$('card').style.opacity=clamp(ct/0.12);
+  $('card').querySelector('.j').style.opacity=ct>0.5?1:0;
+  // karaoke
+  let li=S.lines.findIndex((l,j)=>t>=l[0][1]-0.2&&(j==S.lines.length-1||t<S.lines[j+1][0][1]-0.2)); if(li<0)li=0;
+  const L=S.lines[li];
+  $('kar').innerHTML=L.map(w=>{const nm=NRE.test(w[0]);const on=t>=w[1];let sc=1;if(nm&&on){const k=(t-w[1])/0.25;sc=k<1?1+0.18*Math.sin(k*Math.PI):1}
+    return `<span class="w${nm?' name':''}${on?' on':''}" style="transform:scale(${sc})${th.g=='Jazz'&&!nm?';font-style:italic':''}">${nm?w[0].replace(/[,!]/g,'').toUpperCase():w[0]}</span>`}).join(' ');
+  $('kar').style.display=hk&&t<0.25?'none':'';
+  // eq
+  [...$('eq').children].forEach((b,j)=>{b.style.height=(12+78*Math.abs(Math.sin(t*(th.shake?11:7.3)+j*0.9)*Math.sin(t*3.1+j*0.37)))+'px'});
+  // rating sticker
+  const rs=S.t0+Math.min(2.6,S.d*0.55), rk=(t-rs)/0.3;
+  if(t>=rs&&t<END){$('rate').style.display='';$('rate').innerHTML=`${th.rate}<small>/10</small>`;$('rate').style.transform=`rotate(-8deg) scale(${back(rk)})`}else $('rate').style.display='none';
+  // flash at cuts
+  let fl=0;SEG.forEach((s,i)=>{if(i>0){const d=t-s.t0;if(d>=0&&d<0.18)fl=Math.max(fl,0.85*(1-d/0.18))}});$('flash').style.opacity=fl;
+  // end
+  const ek=ease((t-END)/0.35);$('end').style.opacity=t>=END?ek:0;$('brand').style.opacity=t>=END?1-ek:1;$('end').style.transform=`scale(${1.08-0.08*ek})`;
+};
+</script></body></html>

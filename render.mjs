@@ -14,6 +14,7 @@ import { execFileSync } from "child_process";
 import fs from "fs";
 import os from "os";
 import path from "path";
+import { renderGenres } from "./genres.mjs";
 import { DESIGN_POS, brandOpeningHtml, designFor, designHtml, gradientFor, openingHtml, renderHtmlPngs } from "./designs.mjs";
 
 const SITE = (process.env.SONGLI_SITE || "https://songli.space").replace(/\/$/, "");
@@ -312,6 +313,12 @@ async function put(target, file) {
 
 // ── One job ───────────────────────────────────────────────────────────────────────────────────
 async function renderJob(job, at) {
+  if (job.kind === "genres") {
+    const out = await renderGenres(job, at, download);
+    await put(job.uploads.video, out.video);
+    await put(job.uploads.cover, out.cover);
+    return { files: ["video", "cover"] };
+  }
   CLEAN = job.mode === "clean";
   const { name, seed, isNameSong } = job;
   fs.mkdirSync(at("fonts"));
